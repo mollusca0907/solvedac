@@ -1,82 +1,84 @@
-#include<bits/stdc++.h>
+#include <bits/stdc++.h>
+#include <ext/rope>
 using namespace std;
+using namespace __gnu_cxx;
 using ll = long long;
 
-
 struct Query {
-	int left, right;
-	int n;
+	int l, r, res;
+	int idx;
 };
 
-ll cnt = 0;
-int n_count[1'000'005];
+int cnt = 0;
+int numcnt[1'000'005];
 
-void add(int x) {
-	if (n_count[x] == 0) {
+void add(int x){
+	if (numcnt[x] == 0){
 		cnt++;
 	}
-	n_count[x]++;
+	numcnt[x]++;
 }
 
-void remove(int x) {
-	n_count[x]--;
-	if (n_count[x] == 0) {
+void dim(int x){
+	numcnt[x]--;
+	if (numcnt[x] == 0){
 		cnt--;
 	}
 }
 
-int main() {
+int main(){
 
-	ios::sync_with_stdio(0);
-	cin.tie(0);
-	cout.tie(0);
 
 	int n, m;
 	cin >> n;
-	int sqrtN = sqrt(n);
-	vector<int>v(n + 1, 0);
-
-	for (int i = 1; i <= n; i++) {
+	vector<int>v(n+1);
+	for (int i = 1; i <= n; i++){
 		cin >> v[i];
 	}
 	cin >> m;
-	vector<Query> q(m);
-	for (int i = 0; i < m; i++) {
-		int left, right;
-		cin >> left >> right;
-		q[i] = { left,right,i };
+	vector<Query>q(m);
+	for (int i = 0; i < m; i++){
+		cin >> q[i].l >> q[i].r;
+		q[i].idx = i;
 	}
 
-	sort(q.begin(), q.end(), [sqrtN](auto a, auto b) {
-		if (a.left / sqrtN != b.left / sqrtN) {
-			return a.left / sqrtN < b.left / sqrtN;
+	int s = sqrt(n);
+
+	sort(q.begin(), q.end(), [s](auto a, auto b){
+		if (a.l / s != b.l / s){
+			return a.l / s < b.l / s;
 		}
-		else {
-			return a.right < b.right;
-		}
-		});
+		return a.r < b.r;
+	});
 
-	vector<ll>res(m + 1);
-
-	int l = q[0].left;
-	int r = q[0].right;
-
-	for (int i = l; i <= r; i++) {
+	int l = q[0].l;
+	int r = q[0].r;
+	for (int i = l; i <= r; i++){
 		add(v[i]);
 	}
-	res[q[0].n] = cnt;
 
-	for (int i = 1; i < m; i++) {
-		while (q[i].left < l) add(v[--l]);
-		while (r < q[i].right) add(v[++r]);
-		while (q[i].left > l) remove(v[l++]);
-		while (r > q[i].right) remove(v[r--]);
-		res[q[i].n] = cnt;
+	for (int i = 0; i < m; i++){
+		while(l < q[i].l) dim(v[l++]);
+		while(q[i].r < r) dim(v[r--]);
+
+		while(q[i].l < l) add(v[--l]);
+		while(r < q[i].r) add(v[++r]);
+
+		q[i].res = cnt;
 	}
 
-	for (int i = 0; i < m; i++) {
-		cout << res[i] << "\n";
+	sort(q.begin(), q.end(), [](auto a ,auto b){
+		return a.idx < b.idx;
+	});
+
+	for (auto it : q){
+		cout << it.res << "\n";
 	}
+	
+
+
+
+
 
 
 

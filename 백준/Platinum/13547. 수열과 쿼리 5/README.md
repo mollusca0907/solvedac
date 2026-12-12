@@ -1,32 +1,32 @@
 # [Platinum II] 수열과 쿼리 5 - 13547 
 
-[문제 링크](https://www.acmicpc.net/problem/13547) 
+[문제 링크](https://acmicpc.net/problem/13547) 
 
 ### 성능 요약
 
-메모리: 8292 KB, 시간: 172 ms
+메모리: 7988 KB, 시간: 219 ms, 언어: C++26
 
 ### 분류
 
-오프라인 쿼리, mo's
+Mo's, 오프라인 쿼리
 
 ### 제출 일자
 
-2025년 10월 30일 10:41:47
+2026년 12월 12일 21:07:31
 
 ### 문제 설명
 
 <p>길이가 N인 수열 A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>N</sub>이 주어진다. 이때, 다음 쿼리를 수행하는 프로그램을 작성하시오.</p>
 
 <ul>
-	<li><code>i j</code>: A<sub>i</sub>, A<sub>i+1</sub>, ..., A<sub>j</sub>에 존재하는 서로 다른 수의 개수를 출력한다.</li>
+<li><code>i j</code>: A<sub>i</sub>, A<sub>i+1</sub>, ..., A<sub>j</sub>에 존재하는 서로 다른 수의 개수를 출력한다.</li>
 </ul>
 
 ### 입력 
 
  <p>첫째 줄에 수열의 크기 N (1 ≤ N ≤ 100,000)이 주어진다.</p>
 
-<p>둘째 줄에는 A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>N</sub>이 주어진다. (1 ≤ A<sub>i</sub> ≤ 1,000,000)</p>
+<p>둘째 줄에는 A<sub>1</sub>, A<sub>2</sub>, ..., A<sub>N</sub>이 주어진다. (1 ≤ A<sub>i</sub>&nbsp;≤ 1,000,000)</p>
 
 <p>셋째 줄에는 쿼리의 개수 M (1 ≤ M ≤ 100,000)이 주어진다.</p>
 
